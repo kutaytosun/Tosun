@@ -1,0 +1,18 @@
+-- The data is selected from the dataset file called emissions_EU28 in order to manipulate it in SQL. This is the fundamental project of ordering the data in large datasets as we desire thanks to SQL.
+SELECT        
+       airpol, --Air pollutants
+       cpa08, --Statistical Classification of Products by Activity in the European Economic Community
+       induse, --National accounts categories of final use
+       origin, --The place where the estimated air emission is assumed to originate from.
+       unit, --Unit: tonnes, thousand tonnes and kilograms per capita
+       e28._2012, -- Greenhouse Gases (GHGs) and air pollutant emissions in Europe in 2012 
+       e28._2013, -- Greenhouse Gases (GHGs) and air pollutant emissions in Europe in 2013
+       e28._2014  -- Greenhouse Gases (GHGs) and air pollutant emissions in Europe in 2014
+FROM dbo.emissions_EU28 AS e28 -- instance called e28 is created above to match with the values which are Greenhouse Gases (GHGs) and air pollutant emissions in Europe in 2012, 2013 and 2014.
+WHERE airpol = 'N2O' -- To find specific values in specific rows and columns according to the _2012, 2013 and _2014 parameters.
+AND cpa08 = 'CPA_S96' -- We wrote the 'WHERE' clause to implement the desired conditions. 
+AND induse = 'TFU' -- The parameters are assigned to specific data such as
+AND origin = 'WORLD' -- airpol = 'N2O', cpa08 = 'CPA_S96', induse = 'TFU'
+AND unit = 'T' -- origin = 'WORLD', unit = 'T'
+
+ORDER BY [_2014], [_2013], [_2012]; -- With the 'ORDER BY' clause, we can see the proposed values in the output.
